@@ -173,6 +173,8 @@ main{max-width:480px;margin:auto}
 .rsvp label,.rsvp legend{display:block;padding:0;margin-bottom:6px}
 .rsvp fieldset{border:0;margin:0;padding:0}
 .rsvp input[type=text],.rsvp select{width:100%;height:50px;padding:0 16px;border:1px solid #a98a58;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.rsvp textarea{display:block;width:100%;min-height:118px;padding:12px 16px;border:1px solid #a98a58;border-radius:12px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
+.rsvp textarea::placeholder{color:#6b6f60;opacity:1}
 .rsvp select{appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%238a6426' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5L7 7l5.500-5.500'/%3E%3C/svg%3E") no-repeat right 17px center/14px 9px}
 .rsvp .pil{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rsvp .pil label{position:relative;margin:0}
@@ -193,6 +195,7 @@ main{max-width:480px;margin:auto}
 <div><label for="nama">Nama</label><input type="text" id="nama" required maxlength="80" autocomplete="name"></div>
 <fieldset><legend>Kehadiran</legend><div class="pil"><label><input type="radio" name="hadir" value="ya" checked><span>Hadir</span></label><label><input type="radio" name="hadir" value="tidak"><span>Tidak hadir</span></label></div></fieldset>
 <div id="bil"><label for="orang">Bilangan tetamu</label><select id="orang"></select></div>
+<div><label for="ucapan">Ucapan untuk pengantin</label><textarea id="ucapan" rows="4" maxlength="500" placeholder="Tulis ucapan atau doa anda (tidak wajib)"></textarea></div>
 <button type="submit">Hantar melalui WhatsApp</button>
 <p class="nota" id="nota">Pilih nama pengantin atau keluarga di WhatsApp, kemudian tekan hantar.</p>
 </form>
@@ -246,6 +249,7 @@ if(NOMBOR)$('nota').textContent='Tekan hantar apabila WhatsApp dibuka.';
 borang.addEventListener('change',()=>$('bil').hidden=!hadir());
 borang.addEventListener('submit',e=>{e.preventDefault();const nm=$('nama').value.trim();if(!nm){$('nama').value='';$('nama').reportValidity();return}
 const m=['RSVP Walimatulurus Fatihah & Syafiq','Nama: '+nm,'Kehadiran: '+(hadir()?'Hadir':'Tidak hadir')];if(hadir())m.push('Bilangan tetamu: '+$('orang').value);
+const uc=$('ucapan').value.trim();if(uc)m.push('','Ucapan untuk pengantin:',uc);
 location.href='https://wa.me/'+NOMBOR+'?text='+encodeURIComponent(m.join('\n'))});
 
 let opened=false,mulaTaip=()=>{};const flowers=[];
