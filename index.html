@@ -234,7 +234,7 @@ if(n>=s)$('ct').textContent=n<e?'Majlis sedang berlangsung':'Majlis telah selama
 tick();setInterval(tick,1000);
 
 // RSVP: isi nombor WhatsApp di sini, contoh '60123456789'. Jika kosong, tetamu pilih sendiri penerima.
-const NOMBOR='';
+const NOMBOR='601135020551';
 const borang=$('borang'),hadir=()=>borang.elements.hadir.value=='ya';
 $('orang').innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('');
 if(NOMBOR)$('nota').textContent='Tekan hantar apabila WhatsApp dibuka.';
